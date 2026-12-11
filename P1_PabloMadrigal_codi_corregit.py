@@ -18,9 +18,9 @@ from sklearn.cluster import KMeans
 
 # 1. CARGA DE IMAGEN
 carpeta = 'data'
-nombre = 'G2_MiN_CFO-2026_002_140nm.tif'
+nombre = 'G2_MiN_CFO-2026_004_57nm.tif'
 ruta = carpeta + '/' + nombre        # direccion de la imagen
-escala_nm = 140                      # Fondo de escala en nm (indicado en el nombre)
+escala_nm = 57                   # Fondo de escala en nm (indicado en el nombre)
 
 
 # Cargamos la imagen en escala de grises (2D) y en float64
@@ -82,7 +82,7 @@ mascara_saturadas = np.zeros_like(mascara, dtype=bool)
 mascara_validas = np.zeros_like(mascara, dtype=bool)
 
 # Descartamos ruido menor a 4 píxeles y aglomerados grandes (> 80 píxeles)
-area_min = 5   
+area_min = 5  
 area_max = 80 
 
 
@@ -109,12 +109,11 @@ centros = np.array(centros)
 # Figura 1: Todos los puntos (Área vs Altura) antes del filtrado final
 plt.figure(figsize=(8, 5))
 plt.scatter(areas, alturas, alpha=0.6, s=25)
-plt.axhline(8.0, color='red', linestyle='--', label='Referencia papers (~8 nm)')
 plt.axvline(area_max, color='orange', linestyle=':', label='Corte área = ' + str(area_max) + ' px')
 plt.xscale('log')
 plt.xlabel('Área del objeto (píxeles, escala log)')
 plt.ylabel('Altura medida (nm)')
-plt.title('Todos los objetos no saturados - ' + ruta)
+plt.title('Todos los objetos no saturados ' )
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
@@ -133,13 +132,15 @@ media = round(np.mean(alturas_validas),2)
 desviacion = round(np.std(alturas_validas),2)
 
 
+fuera = np.sum((alturas_validas < 0.8 * media) | (alturas_validas > 1.2 * media))
+pct_fuera = round((fuera / n_validas) * 100, 1)
 
 
 print("\n--- RESULTADOS FINALES ---")
 print("Partículas analizadas (N):", n_validas)
 print("Tamaño medio:", media, "±", error_bkg_nm, "nm")
 print("Desviación estándar (sigma):", desviacion, "nm")
-
+print("Partículas fuera de media ± 20%:", pct_fuera, "%")
 
 # 6. GRÁFICAS DE RESULTADOS
 
