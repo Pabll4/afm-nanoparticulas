@@ -17,8 +17,9 @@ from sklearn.cluster import KMeans
 
 
 # 1. CARGA DE IMAGEN
-
-ruta = 'G2_MiN_CFO-2026_002_140nm.tif'  # Nombre de la imagen
+carpeta = 'data'
+nombre = 'G2_MiN_CFO-2026_002_140nm.tif'
+ruta = carpeta + '/' + nombre        # direccion de la imagen
 escala_nm = 140                      # Fondo de escala en nm (indicado en el nombre)
 
 
